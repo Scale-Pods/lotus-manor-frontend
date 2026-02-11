@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Mail, MessageCircle, Mic, Settings, LogOut } from "lucide-react";
+import { LayoutDashboard, Mail, MessageCircle, Mic, Settings, LogOut, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const sidebarItems = [
@@ -79,7 +79,32 @@ export default function DashboardLayout({
                         );
                     })}
                 </nav>
-                <div className="mt-auto p-4 mb-4">
+                <div className="mt-auto px-4 pb-4 space-y-4">
+                    <div className="space-y-3">
+                        {/* Vapi Credits */}
+                        <div className="rounded-xl border border-yellow-200 bg-yellow-50/30 p-4">
+                            <div className="flex items-center justify-between mb-1">
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-yellow-700">Vapi Credits</span>
+                                <Wallet className="h-3.5 w-3.5 text-yellow-600" />
+                            </div>
+                            <div className="flex items-baseline gap-1">
+                                <span className="text-xl font-bold text-slate-900">$12.50</span>
+                                <span className="text-[10px] font-medium text-slate-500 uppercase">USD</span>
+                            </div>
+                        </div>
+
+                        {/* Maqsam Credits */}
+                        <div className="rounded-xl border border-cyan-200 bg-cyan-50/30 p-4">
+                            <div className="flex items-center justify-between mb-1">
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-700">Maqsam Credits</span>
+                                <Wallet className="h-3.5 w-3.5 text-cyan-600" />
+                            </div>
+                            <div className="flex items-baseline gap-1">
+                                <span className="text-xl font-bold text-slate-900">$50.00</span>
+                                <span className="text-[10px] font-medium text-slate-500 uppercase">USD</span>
+                            </div>
+                        </div>
+                    </div>
                     <Button variant="ghost" className="w-full justify-start gap-2 text-slate-500 hover:text-slate-900 hover:bg-zinc-100" asChild>
                         <Link href="/">
                             <LogOut className="h-4 w-4" />
